@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { categories, trendingTopics, sourceFeed } from '../data/links.js';
+---
+<Layout>
+  <main class="space-y-12">
+
+    <!-- TRENDING IN LONGEVITY -->
+    <section>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="flex items-center gap-2">
+          <svg style="color:#2563eb;" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+          </svg>
+          <h2 style="color:#1e3a8a;" class="text-xs font-black uppercase tracking-widest">Trending in Longevity</h2>
+        </div>
+        <div style="background:#bfdbfe;" class="flex-1 h-px"></div>
+      </div>
+      <div style="background:#eff6ff; border:1px solid #bfdbfe;" class="rounded-xl p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {trendingTopics.map(col => (
+            <ul class="space-y-3">
+              {col.links.map(link => (
+                <li>
+                  <a href={link.url} style="color:#1d4ed8;" class="text-sm font-bold leading-snug block hover:text-blue-900 hover:underline">
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCE FEEDS -->
+    <section>
+      <div class="flex items-center gap-3 mb-5">
+        <h2 style="color:#1e3a8a;" class="text-xs font-black uppercase tracking-widest whitespace-nowrap">Latest From Sources</h2>
+        <div style="background:#bfdbfe;" class="flex-1 h-px"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {sourceFeed.map(col => (
+          <div style="border:1px solid #dbeafe;" class="rounded-xl p-5">
+            <a href={col.url} target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 mb-4 group">
+              <span style="color:#1e3a8a;" class="text-sm font-black group-hover:text-blue-600 transition">
+                {col.source}
+              </span>
+              <svg class="w-3 h-3 text-blue-300 group-hover:text-blue-600 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+            <ul class="space-y-2.5">
+              {col.links.map(link => (
+                <li class="flex items-start gap-2">
+                  <span style="color:#93c5fd;" class="mt-0.5 text-base leading-none select-none font-bold">›</span>
+                  <a href={link.url} style="color:#374151;" class="text-sm leading-snug hover:text-blue-700 hover:underline transition">
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div style="border-color:#dbeafe;" class="border-t-2"></div>
+
+    <!-- CURATED CATEGORIES -->
+    {categories.map((cat, index) => (
+      <>
+        <section>
+          <div class="flex items-center gap-3 mb-5">
+            <h2 style="color:#1e3a8a;" class="text-xs font-black uppercase tracking-widest whitespace-nowrap">
+              {cat.title}
+            </h2>
+            <div style="background:#bfdbfe;" class="flex-1 h-px"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {cat.links.map(link => (
+              <div class="link-card">
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block rounded-xl p-4 transition-all duration-150"
+                  style="background:#ffffff; border:1px solid #dbeafe; box-shadow:0 1px 3px rgba(37,99,235,0.06);"
+                  onmouseover="this.style.borderColor='#60a5fa'; this.style.boxShadow='0 4px 12px rgba(37,99,235,0.12)'"
+                  onmouseout="this.style.borderColor='#dbeafe'; this.style.boxShadow='0 1px 3px rgba(37,99,235,0.06)'"
+                >
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style="color:#1d4ed8; background:#dbeafe;">
+                      {link.source}
+                    </span>
+                  </div>
+                  <h3 style="color:#1a1a2e;" class="text-sm font-bold leading-snug mb-2 group-hover:text-blue-700 transition">
+                    {link.title}
+                  </h3>
+                  <p style="color:#64748b;" class="text-xs leading-relaxed">
+                    {link.blurb}
+                  </p>
+                </a>
+
+                <!-- Hover Popup -->
+                <div class="hover-popup">
+                  <div class="hover-popup-text">
+                    <p class="hover-popup-excerpt">{link.blurb}</p>
+                    <p class="hover-popup-meta">{link.source}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {(index + 1) % 2 === 0 && (
+          <div class="w-full flex items-center justify-center rounded-xl min-h-[90px]" style="background:#eff6ff; border:1px dashed #bfdbfe;">
+            <span style="color:#bfdbfe;" class="text-xs uppercase tracking-widest">Sponsored</span>
+          </div>
+        )}
+      </>
+    ))}
+
+  </main>
+</Layout>
